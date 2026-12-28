@@ -1,8 +1,15 @@
+
+# FinnaHUB module loading order
+
 src/core.lua
+
 src/tabs/main/autoretrivemag.lua
 src/tabs/main/autopnb.lua
 src/tabs/main/tab.lua
+
 src/tabs/copyworld.lua
 src/tabs/record.lua
 src/tabs/finditem.lua
+
 src/start.lua
+
