@@ -34,7 +34,7 @@ local function EnsureFaceDirection(isLeft, alive)
     for _ = 1, 3 do
         if alive and not alive() then return false end
         SetFaceDirection(wantLeft)
-        Nap(100)
+        Nap(500)
         if IsFacingExpected(wantLeft) then
             return true
         end
@@ -151,6 +151,7 @@ local function PnbSetup(cfg, alive)
     end
 
     EnsureFaceDirection(cfg.isLeft, alive)
+    Nap(500) 
     SetCheatFlags(cfg.lonely, cfg.gems)
     Nap(120)
     SetText("pnb_status", "Status: Active PNB (" .. cfg.world .. ")")
@@ -194,6 +195,7 @@ local function AutoPnbJob(alive)
                 ready = false
             else
                 EnsureFaceDirection(cfg.isLeft, alive)
+                Nap(500) 
                 SetCheatFlags(cfg.lonely, cfg.gems)
                 ready = true
                 SetText("pnb_status", "Status: Active PNB (" .. cfg.world .. ")")
@@ -225,6 +227,7 @@ local function AutoPnbJob(alive)
                     end
                 elseif not pnbCheatsActive then
                     EnsureFaceDirection(cfg.isLeft, alive)
+                    Nap(500) 
                     if IsAtPnbSpot(cfg) then
                         SetCheatFlags(cfg.lonely, cfg.gems)
                     end
